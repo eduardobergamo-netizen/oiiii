@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Glow de fundo — assinatura visual */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .card {
+            background: #1E293B;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px;
+            padding: 40px 36px;
+            width: 100%;
+            max-width: 380px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-header {
+            margin-bottom: 32px;
+        }
+
+        .card-header h2 {
+            color: #F8FAFC;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .card-header p {
+            color: #94A3B8;
+            font-size: 0.875rem;
+            margin-top: 6px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            color: #94A3B8;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .field input {
+            width: 100%;
+            background: #0F172A;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 11px 14px;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .field input::placeholder {
+            color: #475569;
+        }
+
+        .field input:focus {
+            border-color: #3B82F6;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px;
+            background: #3B82F6;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background: #2563EB;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(12px);
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.25s, transform 0.25s;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            background: #064E3B;
+            color: #6EE7B7;
+            border: 1px solid rgba(110,231,183,0.2);
+        }
+
+        .toast.error {
+            background: #450A0A;
+            color: #FCA5A5;
+            border: 1px solid rgba(252,165,165,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <h2>Login do sistema</h2>
+            <p>Informe suas credenciais para entrar.</p>
+        </div>
+
+        <div class="field">
+            <label for="nome">Usuário</label>
+            <input id="nome" type="text" placeholder="seu_usuario" autocomplete="username">
+        </div>
+
+        <div class="field">
+            <label for="senha">Senha</label>
+            <input id="senha" type="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <button onclick="entrar()">Entrar</button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        function showToast(message, type) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3000);
+        }
+
+        function entrar() {
+            const usuario = document.getElementById("nome").value;
+            const senha = document.getElementById("senha").value;
+
+            if (usuario === "admin" && senha === "123") {
+                showToast("✓ Bem-vindo!", "success");
+            } else {
+                showToast("Usuário ou senha inválidos.", "error");
+            }
+        }
+
+        // Permite pressionar Enter para logar
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") entrar();
+        });
+    </script>
+</body>
+</html>
